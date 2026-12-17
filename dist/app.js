@@ -25,3 +25,62 @@ document.querySelectorAll('[data-play-video]').forEach(button=>{
 document.querySelectorAll('.video-shell video').forEach(video=>{
  video.addEventListener('play',()=>document.querySelectorAll('.video-shell video').forEach(other=>{if(other!==video)other.pause()}));
 });
+
+// Cookie consent: Google Analytics loads only after an explicit Accept.
+// The choice is remembered on this device and can be changed any time
+// from "Cookie settings" in the footer.
+(function(){
+  var KEY='iamtaw-cookie-consent';
+  var GA_ID='G-Z8ZNENC9LN';
+  function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function remember(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function loadAnalytics(){
+    if(window.__iamtawGaLoaded)return;window.__iamtawGaLoaded=true;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments)};
+    window.gtag('js',new Date());
+    window.gtag('config',GA_ID);
+    var s=document.createElement('script');
+    s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+    document.head.appendChild(s);
+  }
+  function clearAnalyticsCookies(){
+    document.cookie.split(';').forEach(function(c){
+      var name=c.split('=')[0].trim();
+      if(name==='_ga'||name.indexOf('_ga_')===0){
+        var host=location.hostname;
+        [host,'.'+host].forEach(function(d){
+          document.cookie=name+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain='+d;
+        });
+        document.cookie=name+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+      }
+    });
+  }
+  function showBanner(){
+    if(document.querySelector('.cookie-banner'))return;
+    var banner=document.createElement('section');
+    banner.className='cookie-banner';
+    banner.setAttribute('role','region');
+    banner.setAttribute('aria-label','Cookie consent');
+    banner.innerHTML='<h2>Cookies on this portfolio</h2>'+
+      '<p>I use Google Analytics cookies to see which pages people read, so I can improve the portfolio. They only run if you accept. Rejecting changes nothing about how the site works. Read the <a href="/privacy/">privacy policy</a> for details.</p>'+
+      '<div class="cookie-banner-actions">'+
+      '<button type="button" class="cookie-accept">Accept analytics</button>'+
+      '<button type="button" class="cookie-reject">Reject</button></div>';
+    document.body.appendChild(banner);
+    banner.querySelector('.cookie-accept').addEventListener('click',function(){
+      remember('accepted');banner.remove();loadAnalytics();
+    });
+    banner.querySelector('.cookie-reject').addEventListener('click',function(){
+      remember('rejected');banner.remove();clearAnalyticsCookies();
+    });
+    var first=banner.querySelector('.cookie-accept');
+    if(first)first.focus({preventScroll:true});
+  }
+  document.querySelectorAll('[data-cookie-settings]').forEach(function(btn){
+    btn.addEventListener('click',function(){showBanner()});
+  });
+  var choice=stored();
+  if(choice==='accepted'){loadAnalytics()}
+  else if(choice!=='rejected'){showBanner()}
+})();

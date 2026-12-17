@@ -6,7 +6,7 @@ User architecture correction, 23 October 2026: tawfeeqoh.name.ng is the personal
 
 Approved curation, 23 October 2026: portfolio home features one website, one click-to-play Cloudinary demo and one real published essay. Use a descriptive heading, retaining Serious skill / Big personality as supporting copy. Portfolio About Taw links to personal home; Writing opens The Margin /start-here. Services and Contact merge into /work-with-me/ with redirects retaining existing inbound links. Add a discreet Tawfeeqoh / Portfolio / The Margin footer across all three sites.
 
-Google Analytics, 23 October 2026: use Google tag G-Z8ZNENC9LN on portfolio pages, asynchronously in head, once per page. The personal homepage uses a separate measurement ID; keep the properties separate.
+Google Analytics, updated 17 December 2026 for NDPA compliance: Google tag G-Z8ZNENC9LN must only load after the visitor accepts analytics on the cookie notice (consent logic lives in dist/app.js, styles in dist/style.css, privacy page at dist/privacy/index.html). Never put the unconditional gtag snippet back in page heads. The personal homepage uses a separate measurement ID; keep the properties separate.
 
 Brand restoration, 23 October 2026: retain the approved iamtaw five-colour palette and diamond i favicon. Keep Manrope headings and DM Sans body fonts locally hosted. Preserve each site’s purpose, current routes, media, analytics and editorial functionality. Technical edits must not restyle unrelated elements.
 

@@ -36,3 +36,26 @@
 .discipline-writing .discipline-card-top,.discipline-writing .discipline-copy{padding-inline:22px}
 .network-links a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.portfolio-intro h1 em:after{left:0}.discipline-card-top,.discipline-copy{padding-inline:0}.discipline-writing .discipline-card-top,.discipline-writing .discipline-copy{padding-inline:22px}}
+
+/* Cookie consent notice */
+.cookie-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:200;width:min(560px,calc(100vw - 28px));background:var(--cream);color:var(--ink);border:2px solid var(--mulberry);border-radius:22px;padding:22px 24px;box-shadow:0 18px 50px #641c3438}
+.cookie-banner h2{font-size:26px;margin-bottom:10px}
+.cookie-banner p{font-size:15px;line-height:1.6}
+.cookie-banner p a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.cookie-banner-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.cookie-banner-actions button{min-height:48px;padding:12px 24px;border-radius:50px;font-size:15px;border:2px solid var(--mulberry)}
+.cookie-accept{background:var(--mulberry);color:var(--cream)}
+.cookie-accept:hover{background:var(--ink)}
+.cookie-reject{background:transparent;color:var(--mulberry)}
+.cookie-reject:hover{background:var(--pink);color:var(--ink)}
+.cookie-settings-link{background:none;border:0;padding-block:8px;font-size:12px;text-decoration:underline;text-underline-offset:4px;color:inherit}
+.cookie-settings-link:hover{color:var(--mulberry)}
+@media(max-width:520px){.cookie-banner{bottom:12px;padding:18px}.cookie-banner-actions button{flex:1}}
+/* Privacy page */
+.privacy-body{max-width:760px;padding-block:clamp(36px,6vw,72px)}
+.privacy-body h1{font-size:clamp(48px,7vw,92px);margin:14px 0 26px}
+.privacy-body h2{font-size:30px;margin:38px 0 12px}
+.privacy-body p,.privacy-body li{font-size:17px;line-height:1.75}
+.privacy-body p+p{margin-top:14px}
+.privacy-body ul{margin:12px 0 0;padding-left:22px}
+.privacy-body a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
